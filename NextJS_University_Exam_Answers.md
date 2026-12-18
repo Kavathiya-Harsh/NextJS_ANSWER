@@ -85,7 +85,11 @@ React is called a library because it focuses on building user interfaces. Next.j
 | Large client bundles can affect loading | Server Components and code splitting can reduce client JavaScript |
 
 **Rendering flow:**
-<img src="./nextjs-diagrams/q3-rendering-flow.png" alt="Q3 — Rendering flow" width="680" />
+
+<p>
+  <img src="./nextjs-diagrams/q3-rendering-flow.png" alt="Q3 — Rendering flow" width="680" />
+</p>
+
 **Conclusion:** Next.js does not eliminate every performance or SEO problem automatically, but it provides tools to address them.
 
 ---
@@ -173,7 +177,11 @@ my-next-app/
 | `.env.local` | Local environment values; secrets must not be exposed to the browser |
 
 **Route mapping diagram:**
-<img src="./nextjs-diagrams/q5-route-mapping-diagram.png" alt="Q5 — Route mapping diagram" width="391" />
+
+<p>
+  <img src="./nextjs-diagrams/q5-route-mapping-diagram.png" alt="Q5 — Route mapping diagram" width="391" />
+</p>
+
 Routes produced: `/`, `/about`, `/products`, and `/products/:id`.
 
 **Exam note:** `components/` and `lib/` are common organizational conventions, not mandatory special Next.js directories.
@@ -355,7 +363,10 @@ export default function OpenProducts() {
 `useRouter()` is a Client Component hook. Common methods include `push()`, `replace()`, `back()`, `forward()` and `refresh()`.
 
 **Route map:**
-<img src="./nextjs-diagrams/q10-route-map.png" alt="Q10 — Route map" width="394" />
+
+<p>
+  <img src="./nextjs-diagrams/q10-route-map.png" alt="Q10 — Route map" width="394" />
+</p>
 
 ---
 
@@ -464,7 +475,11 @@ app/
 ```
 
 **Layout nesting diagram:**
-<img src="./nextjs-diagrams/q13-layout-nesting-diagram.png" alt="Q13 — Layout nesting diagram" width="399" />
+
+<p>
+  <img src="./nextjs-diagrams/q13-layout-nesting-diagram.png" alt="Q13 — Layout nesting diagram" width="399" />
+</p>
+
 For `/dashboard/profile`, the root layout wraps the dashboard layout, which wraps the profile page.
 
 **Advantages:** Reuse, consistent navigation, reduced duplication, and persistent shared UI.
@@ -687,7 +702,11 @@ export default async function Reviews() {
 ```
 
 **Flow:**
-<img src="./nextjs-diagrams/q19-flow.png" alt="Q19 — Flow" width="352" />
+
+<p>
+  <img src="./nextjs-diagrams/q19-flow.png" alt="Q19 — Flow" width="352" />
+</p>
+
 Suspense allows the fast parts of the page to appear without waiting for the slow section. It is not a replacement for handling errors.
 
 ---
@@ -732,7 +751,10 @@ export default async function Dashboard() {
 ```
 
 **Sequential vs parallel:**
-<img src="./nextjs-diagrams/q20-sequential-vs-parallel.png" alt="Q20 — Sequential vs parallel" width="680" />
+
+<p>
+  <img src="./nextjs-diagrams/q20-sequential-vs-parallel.png" alt="Q20 — Sequential vs parallel" width="680" />
+</p>
 
 **3. Loading UI**
 - `loading.tsx` supplies a route-segment fallback.
@@ -799,7 +821,11 @@ export default async function BlogPage() {
 }
 ```
 **Working:**
-<img src="./nextjs-diagrams/q22-working.png" alt="Q22 — Working" width="280" />
+
+<p>
+  <img src="./nextjs-diagrams/q22-working.png" alt="Q22 — Working" width="280" />
+</p>
+
 ISR is useful for blogs, product catalogs and news pages where content changes periodically but does not need a unique render for every visitor. Revalidation is not necessarily an exact scheduled refresh at the interval boundary; it is a freshness threshold that can trigger regeneration on a later request.
 
 ---
@@ -866,7 +892,11 @@ It pre-generates routes such as `/products/1`, `/products/2` and `/products/3`.
 | ISR | Static generation plus revalidation | Periodically/on demand | Blog catalogue |
 
 **Decision chart:**
-<img src="./nextjs-diagrams/q24-decision-chart.png" alt="Q24 — Decision chart" width="440" />
+
+<p>
+  <img src="./nextjs-diagrams/q24-decision-chart.png" alt="Q24 — Decision chart" width="440" />
+</p>
+
 **Conclusion:** Prefer static or cached server rendering for reusable content; use dynamic rendering or CSR when request-specific or interactive data requires it.
 
 ---
@@ -977,7 +1007,11 @@ export async function updateProduct() {
 | Example: refresh a blog periodically | Example: refresh catalogue after admin saves |
 
 **Lifecycle:**
-<img src="./nextjs-diagrams/q27-lifecycle.png" alt="Q27 — Lifecycle" width="517" />
+
+<p>
+  <img src="./nextjs-diagrams/q27-lifecycle.png" alt="Q27 — Lifecycle" width="517" />
+</p>
+
 **Conclusion:** Cache data that can safely be reused. Select time-based revalidation for periodic freshness and on-demand revalidation when the application knows data has changed.
 
 ---
@@ -994,7 +1028,10 @@ export async function updateProduct() {
 | Client Router Cache | Previously visited or prefetched route segments in browser memory | Make client navigation faster |
 
 **Simplified relationship:**
-<img src="./nextjs-diagrams/q28-simplified-relationship.png" alt="Q28 — Simplified relationship" width="280" />
+
+<p>
+  <img src="./nextjs-diagrams/q28-simplified-relationship.png" alt="Q28 — Simplified relationship" width="280" />
+</p>
 
 **Examples:**
 1. **Request Memoization:** Two components call the same supported fetch during one render; the result can be reused.
@@ -1028,7 +1065,11 @@ Reasons:
 4. It provides a trusted validation boundary.
 
 **Validation flow:**
-<img src="./nextjs-diagrams/q29-validation-flow.png" alt="Q29 — Validation flow" width="399" />
+
+<p>
+  <img src="./nextjs-diagrams/q29-validation-flow.png" alt="Q29 — Validation flow" width="399" />
+</p>
+
 **Conclusion:** Client validation is for convenience; server validation is mandatory for security and data correctness.
 
 ---
@@ -1168,7 +1209,10 @@ export default function RegisterForm() {
 ```
 
 **Validation flow:**
-<img src="./nextjs-diagrams/q31-validation-flow.png" alt="Q31 — Validation flow" width="327" />
+
+<p>
+  <img src="./nextjs-diagrams/q31-validation-flow.png" alt="Q31 — Validation flow" width="327" />
+</p>
 
 **Advantages:** Reusable schemas, clear validation rules, TypeScript type inference and consistent error messages.
 
@@ -1327,7 +1371,10 @@ For this exact example, the action's TypeScript return type should be made consi
 - `redirect("/users")` sends the user to the destination after success.
 
 **Workflow:**
-<img src="./nextjs-diagrams/q34-workflow.png" alt="Q34 — Workflow" width="314" />
+
+<p>
+  <img src="./nextjs-diagrams/q34-workflow.png" alt="Q34 — Workflow" width="314" />
+</p>
 
 ---
 
@@ -1483,7 +1530,10 @@ export async function DELETE(
 `getAllProducts`, `createProduct`, `getProductById`, `updateProduct` and `deleteProduct` are placeholders for real database functions.
 
 **CRUD flow:**
-<img src="./nextjs-diagrams/q37-crud-flow.png" alt="Q37 — CRUD flow" width="508" />
+
+<p>
+  <img src="./nextjs-diagrams/q37-crud-flow.png" alt="Q37 — CRUD flow" width="508" />
+</p>
 
 **Security:** Authenticate and authorize requests, validate all input, avoid exposing secrets, and return appropriate status codes.
 
@@ -1509,7 +1559,11 @@ export async function DELETE(
 - Use **Route Handlers** when an explicit HTTP API is needed, especially for external consumers, webhooks or REST-style endpoints.
 
 **Architecture comparison:**
-<img src="./nextjs-diagrams/q38-architecture-comparison.png" alt="Q38 — Architecture comparison" width="680" />
+
+<p>
+  <img src="./nextjs-diagrams/q38-architecture-comparison.png" alt="Q38 — Architecture comparison" width="680" />
+</p>
+
 **Important:** Neither mechanism removes the need for authentication, authorization, validation and safe error handling.
 
 ---
@@ -1531,7 +1585,11 @@ export async function DELETE(
 | Usually occurs at login/session establishment | Checked when accessing protected resources |
 
 **Flow:**
-<img src="./nextjs-diagrams/q39-flow.png" alt="Q39 — Flow" width="380" />
+
+<p>
+  <img src="./nextjs-diagrams/q39-flow.png" alt="Q39 — Flow" width="380" />
+</p>
+
 Authorization must be checked on the server because browser-side checks can be modified or bypassed. A hidden button is not a security boundary.
 
 ---
@@ -1597,7 +1655,11 @@ Use HTTPS, a strong unpredictable session ID, server-side expiry and appropriate
 | Good for traditional web sessions | Useful in distributed/API scenarios |
 
 **JWT flow:**
-<img src="./nextjs-diagrams/q41-jwt-flow.png" alt="Q41 — JWT flow" width="371" />
+
+<p>
+  <img src="./nextjs-diagrams/q41-jwt-flow.png" alt="Q41 — JWT flow" width="371" />
+</p>
+
 A JWT is signed, not automatically encrypted. Do not put passwords or secrets in its payload.
 
 ---
@@ -1681,7 +1743,11 @@ export default function Counter() {
 ```
 
 **Working diagram:**
-<img src="./nextjs-diagrams/q43-working-diagram.png" alt="Q43 — Working diagram" width="519" />
+
+<p>
+  <img src="./nextjs-diagrams/q43-working-diagram.png" alt="Q43 — Working diagram" width="519" />
+</p>
+
 The store is shared by components that use the same hook. Zustand is for client state; server data should still be fetched and secured appropriately.
 
 ---
@@ -1759,7 +1825,11 @@ export default function Dashboard() {
 ```
 
 **Flow:**
-<img src="./nextjs-diagrams/q45-flow.png" alt="Q45 — Flow" width="280" />
+
+<p>
+  <img src="./nextjs-diagrams/q45-flow.png" alt="Q45 — Flow" width="280" />
+</p>
+
 Benefits include smaller initial JavaScript, faster initial loading and loading expensive features only when required. Dynamic import is not automatically beneficial for every small component.
 
 ---
@@ -1949,7 +2019,10 @@ export const config = {
 **`matcher`:** Selects which paths should run through Proxy. It avoids running Proxy on routes that do not need it.
 
 **Diagram:**
-<img src="./nextjs-diagrams/q49-diagram.png" alt="Q49 — Diagram" width="438" />
+
+<p>
+  <img src="./nextjs-diagrams/q49-diagram.png" alt="Q49 — Diagram" width="438" />
+</p>
 
 ---
 
@@ -1979,7 +2052,10 @@ export const config = {
 ```
 
 **Working:**
-<img src="./nextjs-diagrams/q50-working.png" alt="Q50 — Working" width="332" />
+
+<p>
+  <img src="./nextjs-diagrams/q50-working.png" alt="Q50 — Working" width="332" />
+</p>
 
 **Why Proxy should be lightweight:**
 1. It runs on matching requests and should not perform expensive work.

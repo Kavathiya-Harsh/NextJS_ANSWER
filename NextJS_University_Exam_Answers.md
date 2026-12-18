@@ -85,23 +85,7 @@ React is called a library because it focuses on building user interfaces. Next.j
 | Large client bundles can affect loading | Server Components and code splitting can reduce client JavaScript |
 
 **Rendering flow:**
-![Q3 — Rendering flow](./nextjs-diagrams/q3-rendering-flow.png)
-
-```mermaid
-flowchart LR
- A[Browser requests page] --> B[Next.js server]
- B --> C[HTML rendered or prerendered]
- C --> D[Browser displays content]
- D --> E[JavaScript hydrates interactive parts]
-```
-
-**Hand-drawable text version:**
-```text
-[Browser requests page] --> [Next.js server] --> [HTML rendered/prerendered]
-                                                            |
-                                                            v
-[JS hydrates interactive parts] <-- [Browser displays content]
-```
+<img src="./nextjs-diagrams/q3-rendering-flow.png" alt="Q3 — Rendering flow" width="680" />
 **Conclusion:** Next.js does not eliminate every performance or SEO problem automatically, but it provides tools to address them.
 
 ---
@@ -189,32 +173,7 @@ my-next-app/
 | `.env.local` | Local environment values; secrets must not be exposed to the browser |
 
 **Route mapping diagram:**
-![Q5 — Route mapping diagram](./nextjs-diagrams/q5-route-mapping-diagram.png)
-
-```mermaid
-flowchart TD
- A["app/"] --> B["page.tsx"]
- A --> C["about/"]
- C --> D["page.tsx"]
- A --> E["products/"]
- E --> F["page.tsx"]
- E --> G["[id]/"]
- G --> H["page.tsx"]
-```
-
-**Hand-drawable text version:**
-```text
-                  [app/]
-          /         |          \
-         v          v           v
-   [page.tsx]   [about/]    [products/]
-                   |          /       \
-                   v         v         v
-              [page.tsx] [page.tsx]  [[id]/]
-                                        |
-                                        v
-                                    [page.tsx]
-```
+<img src="./nextjs-diagrams/q5-route-mapping-diagram.png" alt="Q5 — Route mapping diagram" width="391" />
 Routes produced: `/`, `/about`, `/products`, and `/products/:id`.
 
 **Exam note:** `components/` and `lib/` are common organizational conventions, not mandatory special Next.js directories.
@@ -396,27 +355,7 @@ export default function OpenProducts() {
 `useRouter()` is a Client Component hook. Common methods include `push()`, `replace()`, `back()`, `forward()` and `refresh()`.
 
 **Route map:**
-![Q10 — Route map](./nextjs-diagrams/q10-route-map.png)
-
-```mermaid
-flowchart TD
- A["app/"] --> B["page.tsx: /"]
- A --> C["products/"]
- C --> D["page.tsx: /products"]
- C --> E["[id]/page.tsx: /products/:id"]
- A --> F["docs/[...slug]/page.tsx"]
-```
-
-**Hand-drawable text version:**
-```text
-                       [app/]
-            /            |             \
-           v             v              v
-  [page.tsx: /]     [products/]    [docs/[...slug]/page.tsx]
-                     /       \
-                    v         v
-    [page.tsx: /products]   [[id]/page.tsx: /products/:id]
-```
+<img src="./nextjs-diagrams/q10-route-map.png" alt="Q10 — Route map" width="394" />
 
 ---
 
@@ -525,27 +464,7 @@ app/
 ```
 
 **Layout nesting diagram:**
-![Q13 — Layout nesting diagram](./nextjs-diagrams/q13-layout-nesting-diagram.png)
-
-```mermaid
-flowchart TD
- A[Root Layout] --> B[Home Page]
- A --> C[Dashboard Layout]
- C --> D[Dashboard Home]
- C --> E[Profile Page]
- C --> F[Settings Page]
-```
-
-**Hand-drawable text version:**
-```text
-                [Root Layout]
-                 /         \
-                v           v
-          [Home Page]  [Dashboard Layout]
-                        /       |       \
-                       v        v        v
-            [Dashboard Home] [Profile] [Settings]
-```
+<img src="./nextjs-diagrams/q13-layout-nesting-diagram.png" alt="Q13 — Layout nesting diagram" width="399" />
 For `/dashboard/profile`, the root layout wraps the dashboard layout, which wraps the profile page.
 
 **Advantages:** Reuse, consistent navigation, reduced duplication, and persistent shared UI.
@@ -768,30 +687,7 @@ export default async function Reviews() {
 ```
 
 **Flow:**
-![Q19 — Flow](./nextjs-diagrams/q19-flow.png)
-
-```mermaid
-flowchart TD
- A[Render page] --> B[Product details]
- A --> C[Reviews data pending]
- C --> D[Show fallback]
- C --> E[Data arrives]
- E --> F[Show reviews]
-```
-
-**Hand-drawable text version:**
-```text
-             [Render page]
-             /           \
-            v             v
-  [Product details]   [Reviews data pending]
-                        /               \
-                       v                 v
-                [Show fallback]    [Data arrives]
-                                         |
-                                         v
-                                   [Show reviews]
-```
+<img src="./nextjs-diagrams/q19-flow.png" alt="Q19 — Flow" width="352" />
 Suspense allows the fast parts of the page to appear without waiting for the slow section. It is not a replacement for handling errors.
 
 ---
@@ -836,30 +732,7 @@ export default async function Dashboard() {
 ```
 
 **Sequential vs parallel:**
-![Q20 — Sequential vs parallel](./nextjs-diagrams/q20-sequential-vs-parallel.png)
-
-```mermaid
-flowchart TD
- subgraph Sequential
- A1[Request A] --> B1[Wait] --> C1[Request B] --> D1[Render]
- end
- subgraph Parallel
- A2[Request A] --> C2[Both complete]
- B2[Request B] --> C2
- C2 --> D2[Render]
- end
-```
-
-**Hand-drawable text version:**
-```text
-Sequential:
-[Request A] --> [Wait] --> [Request B] --> [Render]
-
-Parallel:
-[Request A] --\
-               +--> [Both complete] --> [Render]
-[Request B] --/
-```
+<img src="./nextjs-diagrams/q20-sequential-vs-parallel.png" alt="Q20 — Sequential vs parallel" width="680" />
 
 **3. Loading UI**
 - `loading.tsx` supplies a route-segment fallback.
@@ -926,32 +799,7 @@ export default async function BlogPage() {
 }
 ```
 **Working:**
-![Q22 — Working](./nextjs-diagrams/q22-working.png)
-
-```mermaid
-flowchart TD
- A[Page generated] --> B[Cached page served]
- B --> C[Revalidation interval passes]
- C --> D[Next request can trigger refresh]
- D --> E[Fresh content generated and cache updated]
-```
-
-**Hand-drawable text version:**
-```text
-[Page generated]
-       |
-       v
-[Cached page served]
-       |
-       v
-[Revalidation interval passes]
-       |
-       v
-[Next request triggers refresh]
-       |
-       v
-[Fresh content generated & cache updated]
-```
+<img src="./nextjs-diagrams/q22-working.png" alt="Q22 — Working" width="280" />
 ISR is useful for blogs, product catalogs and news pages where content changes periodically but does not need a unique render for every visitor. Revalidation is not necessarily an exact scheduled refresh at the interval boundary; it is a freshness threshold that can trigger regeneration on a later request.
 
 ---
@@ -1018,36 +866,7 @@ It pre-generates routes such as `/products/1`, `/products/2` and `/products/3`.
 | ISR | Static generation plus revalidation | Periodically/on demand | Blog catalogue |
 
 **Decision chart:**
-![Q24 — Decision chart](./nextjs-diagrams/q24-decision-chart.png)
-
-```mermaid
-flowchart TD
- A[Choose rendering strategy] --> B{Needs browser interaction?}
- B -->|Yes| C[CSR for interactive data]
- B -->|No| D{Needs request-specific data?}
- D -->|Yes| E[Dynamic server rendering]
- D -->|No| F{Can content be reused?}
- F -->|Yes, changes rarely| G[Static generation]
- F -->|Yes, changes periodically| H[ISR]
-```
-
-**Hand-drawable text version:**
-```text
-[Choose rendering strategy]
-            |
-            v
-<Needs browser interaction?> -- Yes --> [CSR]
-            |
-            No
-            v
-<Needs request-specific data?> -- Yes --> [SSR (Dynamic)]
-            |
-            No
-            v
-<Can content be reused?>
-   |-- Rarely changes -------> [SSG (Static)]
-   |-- Changes periodically -> [ISR]
-```
+<img src="./nextjs-diagrams/q24-decision-chart.png" alt="Q24 — Decision chart" width="440" />
 **Conclusion:** Prefer static or cached server rendering for reusable content; use dynamic rendering or CSR when request-specific or interactive data requires it.
 
 ---
@@ -1158,26 +977,7 @@ export async function updateProduct() {
 | Example: refresh a blog periodically | Example: refresh catalogue after admin saves |
 
 **Lifecycle:**
-![Q27 — Lifecycle](./nextjs-diagrams/q27-lifecycle.png)
-
-```mermaid
-flowchart TD
- A[Request data] --> B[Cache result]
- B --> C{Revalidation needed?}
- C -->|No| D[Reuse cached data]
- C -->|Time interval| E[Time-based revalidation]
- C -->|Mutation event| F[On-demand revalidation]
- E --> G[Fresh data becomes available]
- F --> G
-```
-
-**Hand-drawable text version:**
-```text
-[Request data] --> [Cache result] --> <Revalidation needed?>
-                                         |-- No -------------> [Reuse cached data]
-                                         |-- Time interval --> [Time-based] --\
-                                         |-- Mutation event -> [On-demand]  --+--> [Fresh data]
-```
+<img src="./nextjs-diagrams/q27-lifecycle.png" alt="Q27 — Lifecycle" width="517" />
 **Conclusion:** Cache data that can safely be reused. Select time-based revalidation for periodic freshness and on-demand revalidation when the application knows data has changed.
 
 ---
@@ -1194,38 +994,7 @@ flowchart TD
 | Client Router Cache | Previously visited or prefetched route segments in browser memory | Make client navigation faster |
 
 **Simplified relationship:**
-![Q28 — Simplified relationship](./nextjs-diagrams/q28-simplified-relationship.png)
-
-```mermaid
-flowchart TD
- A[Incoming request] --> B[Request Memoization]
- B --> C[Data Cache]
- C --> D[Render Server Components]
- D --> E[Full Route Cache where eligible]
- E --> F[HTML / RSC response]
- F --> G[Client Router Cache]
- G --> H[Fast client navigation]
-```
-
-**Hand-drawable text version:**
-```text
-[Incoming request]
-       |
-       v
-[1. Request Memoization] (per-request dedup)
-       |
-       v
-[2. Data Cache] (persistent fetch cache)
-       |
-       v
-[Render Server Components]
-       |
-       v
-[3. Full Route Cache] (HTML / RSC payload)
-       |
-       v
-[4. Client Router Cache] (browser memory) --> [Fast navigation]
-```
+<img src="./nextjs-diagrams/q28-simplified-relationship.png" alt="Q28 — Simplified relationship" width="280" />
 
 **Examples:**
 1. **Request Memoization:** Two components call the same supported fetch during one render; the result can be reused.
@@ -1259,29 +1028,7 @@ Reasons:
 4. It provides a trusted validation boundary.
 
 **Validation flow:**
-![Q29 — Validation flow](./nextjs-diagrams/q29-validation-flow.png)
-
-```mermaid
-flowchart TD
- A[User enters data] --> B[Client-side validation]
- B -->|Invalid| C[Show field errors]
- B -->|Valid| D[Send to server]
- D --> E[Server-side validation]
- E -->|Invalid| F[Reject request]
- E -->|Valid| G[Perform database operation]
-```
-
-**Hand-drawable text version:**
-```text
-[User enters data] --> [Client-side validation]
-                          |-- Invalid --> [Show field errors]
-                          |-- Valid ----> [Send to server]
-                                                |
-                                                v
-                                      [Server-side validation]
-                                         |-- Invalid --> [Reject request]
-                                         |-- Valid ----> [Save to database]
-```
+<img src="./nextjs-diagrams/q29-validation-flow.png" alt="Q29 — Validation flow" width="399" />
 **Conclusion:** Client validation is for convenience; server validation is mandatory for security and data correctness.
 
 ---
@@ -1421,33 +1168,7 @@ export default function RegisterForm() {
 ```
 
 **Validation flow:**
-![Q31 — Validation flow](./nextjs-diagrams/q31-validation-flow.png)
-
-```mermaid
-flowchart TD
- A[User fills form] --> B[React Hook Form receives values]
- B --> C[Zod resolver checks schema]
- C --> D{Valid?}
- D -->|No| E[Display field errors]
- D -->|Yes| F[Call submit function]
- F --> G[Server validates again]
- G --> H[Save data]
-```
-
-**Hand-drawable text version:**
-```text
-[User fills form] --> [React Hook Form] --> [Zod resolver]
-                                                 |
-                                                 v
-                                             <Valid?>
-                                            /        \
-                                          No          Yes
-                                          v            v
-                            [Display errors]   [Submit function]
-                                                      |
-                                                      v
-                                            [Server validates again] --> [Save data]
-```
+<img src="./nextjs-diagrams/q31-validation-flow.png" alt="Q31 — Validation flow" width="327" />
 
 **Advantages:** Reusable schemas, clear validation rules, TypeScript type inference and consistent error messages.
 
@@ -1606,35 +1327,7 @@ For this exact example, the action's TypeScript return type should be made consi
 - `redirect("/users")` sends the user to the destination after success.
 
 **Workflow:**
-![Q34 — Workflow](./nextjs-diagrams/q34-workflow.png)
-
-```mermaid
-flowchart TD
- A[Submit form] --> B[Server Action]
- B --> C[Read FormData]
- C --> D[Validate with Zod]
- D -->|Invalid| E[Return error state]
- E --> F[Display errors]
- D -->|Valid| G[Authorize and save]
- G --> H[Revalidate cache]
- H --> I[Redirect to list]
-```
-
-**Hand-drawable text version:**
-```text
-[Submit form] --> [Server Action] --> [Read FormData] --> [Validate with Zod]
-                                                               |
-                                          +--------------------+--------------------+
-                                          | Invalid                                 | Valid
-                                          v                                         v
-                                [Return error state]                      [Authorize & save]
-                                          |                                         |
-                                          v                                         v
-                                  [Display errors]                        [Revalidate cache]
-                                                                                    |
-                                                                                    v
-                                                                           [Redirect to list]
-```
+<img src="./nextjs-diagrams/q34-workflow.png" alt="Q34 — Workflow" width="314" />
 
 ---
 
@@ -1790,31 +1483,7 @@ export async function DELETE(
 `getAllProducts`, `createProduct`, `getProductById`, `updateProduct` and `deleteProduct` are placeholders for real database functions.
 
 **CRUD flow:**
-![Q37 — CRUD flow](./nextjs-diagrams/q37-crud-flow.png)
-
-```mermaid
-flowchart TD
- A[Client] --> B["/api/products"]
- B --> C[GET: Read]
- B --> D[POST: Create]
- E["Client /api/products/id"] --> F[PATCH: Update]
- E --> G[DELETE: Remove]
- C --> H[Database]
- D --> H
- F --> H
- G --> H
-```
-
-**Hand-drawable text version:**
-```text
-[Client] --------------------> [/api/products]
-                                  |-- GET  (Read)   --\
-                                  |-- POST (Create) --+--> [Database]
-                                                      |
-[Client /api/products/id] ---> [Route Handler]        |
-                                  |-- PATCH  (Update) +
-                                  |-- DELETE (Remove)-/
-```
+<img src="./nextjs-diagrams/q37-crud-flow.png" alt="Q37 — CRUD flow" width="508" />
 
 **Security:** Authenticate and authorize requests, validate all input, avoid exposing secrets, and return appropriate status codes.
 
@@ -1840,23 +1509,7 @@ flowchart TD
 - Use **Route Handlers** when an explicit HTTP API is needed, especially for external consumers, webhooks or REST-style endpoints.
 
 **Architecture comparison:**
-![Q38 — Architecture comparison](./nextjs-diagrams/q38-architecture-comparison.png)
-
-```mermaid
-flowchart LR
- A[React Form] --> B[Server Action]
- B --> C[Validate and mutate DB]
- D[Mobile / External Client] --> E[Route Handler URL]
- E --> F[Validate and process]
- F --> C
-```
-
-**Hand-drawable text version:**
-```text
-[React Form] ----------------> [Server Action] -----> [Validate & mutate DB]
-                                                             ^
-[Mobile / External Client] --> [Route Handler URL] ----------+
-```
+<img src="./nextjs-diagrams/q38-architecture-comparison.png" alt="Q38 — Architecture comparison" width="680" />
 **Important:** Neither mechanism removes the need for authentication, authorization, validation and safe error handling.
 
 ---
@@ -1878,25 +1531,7 @@ flowchart LR
 | Usually occurs at login/session establishment | Checked when accessing protected resources |
 
 **Flow:**
-![Q39 — Flow](./nextjs-diagrams/q39-flow.png)
-
-```mermaid
-flowchart TD
- A[User request] --> B[Authenticate identity]
- B -->|Failed| C["401 response / login"]
- B -->|Success| D[Check permission]
- D -->|Not allowed| E[403 Forbidden]
- D -->|Allowed| F[Access resource]
-```
-
-**Hand-drawable text version:**
-```text
-[User request] --> [Authenticate identity]
-                      |-- Failed ---> [401 Unauthorized / Login]
-                      |-- Success --> [Check permission]
-                                         |-- Not allowed --> [403 Forbidden]
-                                         |-- Allowed ------> [Access resource]
-```
+<img src="./nextjs-diagrams/q39-flow.png" alt="Q39 — Flow" width="380" />
 Authorization must be checked on the server because browser-side checks can be modified or bypassed. A hidden button is not a security boundary.
 
 ---
@@ -1962,28 +1597,7 @@ Use HTTPS, a strong unpredictable session ID, server-side expiry and appropriate
 | Good for traditional web sessions | Useful in distributed/API scenarios |
 
 **JWT flow:**
-![Q41 — JWT flow](./nextjs-diagrams/q41-jwt-flow.png)
-
-```mermaid
-sequenceDiagram
- participant U as User
- participant S as Server
- U->>S: Login credentials
- S-->>U: Signed JWT
- U->>S: Request + token
- S->>S: Verify signature and claims
- S-->>U: Protected response
-```
-
-**Hand-drawable text version:**
-```text
-User                                Server
-  | --- 1. Login credentials --------> |
-  | <-- 2. Signed JWT ---------------- |
-  | --- 3. Request + token ----------> |
-  |                                    | (Verify signature & claims)
-  | <-- 4. Protected response -------- |
-```
+<img src="./nextjs-diagrams/q41-jwt-flow.png" alt="Q41 — JWT flow" width="371" />
 A JWT is signed, not automatically encrypted. Do not put passwords or secrets in its payload.
 
 ---
@@ -2067,25 +1681,7 @@ export default function Counter() {
 ```
 
 **Working diagram:**
-![Q43 — Working diagram](./nextjs-diagrams/q43-working-diagram.png)
-
-```mermaid
-flowchart LR
- A[Component] --> B[Zustand Store]
- B --> C[State: count]
- A --> D[Action: increase]
- D --> B
- B --> A
-```
-
-**Hand-drawable text version:**
-```text
-[Component] -- reads state --> [Zustand Store (count)]
-     |                                  ^  |
-     +---- calls action (increase) -----+  |
-     ^                                     |
-     +--------- re-renders on update ------+
-```
+<img src="./nextjs-diagrams/q43-working-diagram.png" alt="Q43 — Working diagram" width="519" />
 The store is shared by components that use the same hook. Zustand is for client state; server data should still be fetched and secured appropriately.
 
 ---
@@ -2163,28 +1759,7 @@ export default function Dashboard() {
 ```
 
 **Flow:**
-![Q45 — Flow](./nextjs-diagrams/q45-flow.png)
-
-```mermaid
-flowchart TD
- A[Application] --> B[Initial bundle]
- A --> C[Separate chart chunk]
- B --> D[Page appears]
- D --> E[Chart needed]
- E --> C
- C --> F[Chart displayed]
-```
-
-**Hand-drawable text version:**
-```text
-                [Application]
-                /           \
-               v             v
-      [Initial bundle]   [Separate chart chunk]
-             |                     ^
-             v                     | (loaded when needed)
-       [Page appears] ---> [Chart needed] ---> [Chart displayed]
-```
+<img src="./nextjs-diagrams/q45-flow.png" alt="Q45 — Flow" width="280" />
 Benefits include smaller initial JavaScript, faster initial loading and loading expensive features only when required. Dynamic import is not automatically beneficial for every small component.
 
 ---
@@ -2374,29 +1949,7 @@ export const config = {
 **`matcher`:** Selects which paths should run through Proxy. It avoids running Proxy on routes that do not need it.
 
 **Diagram:**
-![Q49 — Diagram](./nextjs-diagrams/q49-diagram.png)
-
-```mermaid
-flowchart TD
- A[Incoming request] --> B[Matcher]
- B -->|No match| C[Continue normally]
- B -->|Match| D[proxy.ts]
- D --> E[Next]
- D --> F[Redirect]
- D --> G[Rewrite]
- D --> H[Direct response]
-```
-
-**Hand-drawable text version:**
-```text
-[Incoming request] --> [Matcher]
-                          |-- No match --> [Continue normally]
-                          |-- Match -----> [proxy.ts]
-                                              |-- Next()
-                                              |-- Redirect()
-                                              |-- Rewrite()
-                                              |-- Direct response
-```
+<img src="./nextjs-diagrams/q49-diagram.png" alt="Q49 — Diagram" width="438" />
 
 ---
 
@@ -2426,22 +1979,7 @@ export const config = {
 ```
 
 **Working:**
-![Q50 — Working](./nextjs-diagrams/q50-working.png)
-
-```mermaid
-flowchart TD
- A["Request /dashboard"] --> B[Proxy checks session cookie]
- B --> C{Cookie present?}
- C -->|No| D["Redirect to /login"]
- C -->|Yes| E[Continue to dashboard]
-```
-
-**Hand-drawable text version:**
-```text
-[Request /dashboard] --> [Proxy checks session cookie] --> <Cookie present?>
-                                                              |-- No  --> [Redirect to /login]
-                                                              |-- Yes --> [Continue to dashboard]
-```
+<img src="./nextjs-diagrams/q50-working.png" alt="Q50 — Working" width="332" />
 
 **Why Proxy should be lightweight:**
 1. It runs on matching requests and should not perform expensive work.
